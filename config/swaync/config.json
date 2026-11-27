@@ -1,0 +1,82 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 10,
+  "control-center-margin-right": 12,
+  "control-center-margin-bottom": 12,
+  "control-center-width": 440,
+  "control-center-height": 820,
+  "notification-window-width": 380,
+  "timeout": 6,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "image-visibility": "when-available",
+  "widgets": ["label", "menubar", "buttons-grid", "volume", "backlight", "mpris", "title", "dnd", "notifications"],
+  "widget-config": {
+    "label": { "text": "  Olá, __NOME__", "max-lines": 1 },
+    "menubar": {
+      "menu#screen": {
+        "label": "󰄀  Captura",
+        "position": "left",
+        "actions": [
+          { "label": "󰨳   Área (e editar)",  "command": "~/.config/hypr/scripts/cc.sh shot-area" },
+          { "label": "󰍹   Tela inteira",     "command": "~/.config/hypr/scripts/cc.sh shot-tela" },
+          { "label": "󰴊   Janela",           "command": "~/.config/hypr/scripts/cc.sh shot-janela" }
+        ]
+      },
+      "menu#power": {
+        "label": "⏻  Energia",
+        "position": "right",
+        "actions": [
+          { "label": "󰌾   Bloquear",   "command": "~/.config/hypr/scripts/cc.sh lock" },
+          { "label": "󰍃   Sair",       "command": "~/.config/hypr/scripts/cc.sh logout" },
+          { "label": "󰒲   Suspender",  "command": "~/.config/hypr/scripts/cc.sh suspend" },
+          { "label": "󰜉   Reiniciar",  "command": "~/.config/hypr/scripts/cc.sh reboot" },
+          { "label": "󰐥   Desligar",   "command": "~/.config/hypr/scripts/cc.sh off" }
+        ]
+      }
+    },
+    "buttons-grid": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "󰖩\nWi-Fi", "type": "toggle",
+          "command": "~/.config/hypr/scripts/toggle.sh wifi",
+          "update-command": "~/.config/hypr/scripts/toggle.sh wifi status"
+        },
+        {
+          "label": "󰂯\nBluetooth", "type": "toggle",
+          "command": "~/.config/hypr/scripts/toggle.sh bt",
+          "update-command": "~/.config/hypr/scripts/toggle.sh bt status"
+        },
+        {
+          "label": "󰖔\nNoturno", "type": "toggle",
+          "command": "~/.config/hypr/scripts/toggle.sh night",
+          "update-command": "~/.config/hypr/scripts/toggle.sh night status"
+        },
+        {
+          "label": "󰍭\nMic mudo", "type": "toggle",
+          "command": "~/.config/hypr/scripts/toggle.sh mic",
+          "update-command": "~/.config/hypr/scripts/toggle.sh mic status"
+        },
+        { "label": "󰖩\nRedes",     "command": "~/.config/hypr/scripts/cc.sh redes" },
+        { "label": "󰸉\nWallpaper", "command": "~/.config/hypr/scripts/cc.sh wallpaper" },
+        { "label": "󰒓\nMixer",     "command": "~/.config/hypr/scripts/cc.sh mixer" },
+        { "label": "󰌌\nAtalhos",   "command": "~/.config/hypr/scripts/cc.sh atalhos" }
+      ]
+    },
+    "volume": { "label": "󰕾", "show-per-app": false },
+    "backlight": { "label": "󰃠", "device": "intel_backlight", "subsystem": "backlight" },
+    "mpris": { "image-size": 72, "image-radius": 12 },
+    "title": { "text": "Notificações", "clear-all-button": true, "button-text": "󰮚  Limpar" },
+    "dnd": { "text": "󰂛  Não perturbe" }
+  }
+}

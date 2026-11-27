@@ -1,0 +1,50 @@
+* {
+  base:     #1e1e2eee;
+  surface0: #313244;
+  surface1: #45475a;
+  text:     #cdd6f4;
+  subtext:  #a6adc8;
+  mauve:    #cba6f7;
+  blue:     #89b4fa;
+  red:      #f38ba8;
+
+  background-color: transparent;
+  text-color: @text;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+}
+
+window {
+  width: 36%;
+  location: center;
+  anchor: center;
+  background-color: @base;
+  border: 2px;
+  border-color: @mauve;
+  border-radius: 14px;
+}
+
+mainbox { padding: 14px; spacing: 10px; }
+
+inputbar {
+  children: [ prompt, entry ];
+  background-color: @surface0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  spacing: 10px;
+}
+prompt { text-color: @mauve; }
+entry  { placeholder: "Buscar…"; placeholder-color: @subtext; cursor: text; }
+
+listview { lines: 8; columns: 1; scrollbar: false; spacing: 4px; fixed-height: false; }
+
+element { padding: 8px 12px; border-radius: 8px; spacing: 12px; }
+element normal.normal, element alternate.normal { background-color: transparent; }
+element selected.normal { background-color: @surface1; text-color: @mauve; }
+element normal.urgent, element selected.urgent { text-color: @red; }
+element-icon { size: 24px; }
+element-text { text-color: inherit; vertical-align: 0.5; }
+
+message { background-color: @surface0; border-radius: 10px; padding: 8px; }
+textbox { text-color: @text; }

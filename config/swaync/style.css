@@ -1,0 +1,157 @@
+/* swaync v3 — Catppuccin Mocha · Central de Controle "pro" */
+@define-color base     #1e1e2e;
+@define-color mantle   #181825;
+@define-color crust    #11111b;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color surface2 #585b70;
+@define-color overlay0 #6c7086;
+@define-color text     #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color mauve    #cba6f7;
+@define-color pink     #f5c2e7;
+@define-color blue     #89b4fa;
+@define-color teal     #94e2d5;
+@define-color red      #f38ba8;
+@define-color yellow   #f9e2af;
+
+* { font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif; font-size: 13px; }
+
+/* ── Painel ─────────────────────────────────────────────────────── */
+.control-center {
+  background: alpha(@base, 0.86);
+  border: 1px solid alpha(@mauve, 0.45);
+  border-radius: 20px;
+  color: @text;
+  padding: 14px;
+  box-shadow: 0 12px 32px alpha(@crust, 0.6);
+}
+.control-center .control-center-list,
+.control-center .control-center-list-placeholder { background: transparent; }
+
+/* ── Cabeçalho ──────────────────────────────────────────────────── */
+.widget-label { margin: 2px 6px 8px 6px; padding: 14px 16px; border-radius: 16px;
+  background: linear-gradient(120deg, alpha(@mauve, 0.35), alpha(@blue, 0.20) 60%, alpha(@pink, 0.25)); }
+.widget-label > label { color: @text; font-size: 19px; font-weight: 800; }
+
+/* ── Menus Captura / Energia ────────────────────────────────────── */
+.widget-menubar { margin: 0 2px 6px 2px; }
+.widget-menubar button {
+  background: alpha(@surface0, 0.9);
+  color: @text;
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin: 0 4px;
+  border: 1px solid alpha(@surface2, 0.5);
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.widget-menubar button:hover { background: alpha(@mauve, 0.25); border-color: @mauve; color: @mauve; }
+.widget-menubar revealer button {
+  margin: 3px 4px;
+  padding: 10px 14px;
+  background: alpha(@mantle, 0.9);
+}
+.widget-menubar revealer button:hover { background: @mauve; color: @crust; }
+
+/* ── Blocos rápidos ─────────────────────────────────────────────── */
+.widget-buttons-grid { margin: 2px; padding: 4px; }
+.widget-buttons-grid flowboxchild > button {
+  background: alpha(@surface0, 0.9);
+  color: @text;
+  border-radius: 18px;
+  min-height: 72px;
+  min-width: 0;
+  padding: 6px 2px;
+  margin: 3px;
+  border: 1px solid alpha(@surface2, 0.5);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.25s cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+.widget-buttons-grid flowboxchild > button label { font-size: 12px; }
+.widget-buttons-grid flowboxchild > button:hover {
+  background: alpha(@surface1, 0.95);
+  border-color: alpha(@mauve, 0.8);
+}
+.widget-buttons-grid flowboxchild > button.active,
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: linear-gradient(135deg, @mauve, @pink);
+  color: @crust;
+  border-color: transparent;
+  box-shadow: 0 4px 14px alpha(@mauve, 0.35);
+}
+
+/* ── Sliders ────────────────────────────────────────────────────── */
+.widget-volume, .widget-backlight {
+  background: alpha(@surface0, 0.9);
+  border: 1px solid alpha(@surface2, 0.5);
+  border-radius: 16px;
+  margin: 5px 6px;
+  padding: 10px 14px;
+}
+.widget-volume label, .widget-backlight label { font-size: 20px; margin-right: 10px; }
+.widget-volume label    { color: @pink; }
+.widget-backlight label { color: @yellow; }
+.widget-volume trough, .widget-backlight trough { background: @surface1; border-radius: 99px; min-height: 10px; }
+.widget-volume highlight    { background: linear-gradient(90deg, @mauve, @pink);   border-radius: 99px; }
+.widget-backlight highlight { background: linear-gradient(90deg, @yellow, @pink); border-radius: 99px; }
+.widget-volume slider, .widget-backlight slider {
+  background: @text; border-radius: 99px; min-width: 16px; min-height: 16px; margin: 0;
+  box-shadow: 0 0 0 3px alpha(@mauve, 0.35);
+}
+
+/* ── Mídia ──────────────────────────────────────────────────────── */
+.widget-mpris { padding: 0; }
+.widget-mpris .widget-mpris-player {
+  border: 1px solid alpha(@mauve, 0.35);
+  border-radius: 18px;
+  margin: 6px 0;
+  box-shadow: 0 6px 18px alpha(@crust, 0.5);
+}
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, alpha(@crust, 0.78), alpha(@mauve, 0.22));
+}
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art { border-radius: 12px; }
+.widget-mpris > box > button { opacity: 0.4; min-width: 0; padding: 0 2px; }
+.widget-mpris .widget-mpris-title    { color: @text; font-weight: 800; font-size: 14px; }
+.widget-mpris .widget-mpris-subtitle { color: @subtext0; }
+.widget-mpris button { color: @mauve; border-radius: 99px; background: transparent; }
+.widget-mpris button:hover { background: alpha(@mauve, 0.2); }
+
+/* ── Notificações ───────────────────────────────────────────────── */
+.widget-title { color: @text; font-size: 15px; font-weight: 800; margin: 12px 8px 4px 8px; }
+.widget-title > button {
+  background: alpha(@surface0, 0.9); color: @text; border-radius: 10px; padding: 3px 12px;
+  border: 1px solid alpha(@surface2, 0.5);
+}
+.widget-title > button:hover { background: @red; color: @crust; border-color: @red; }
+
+.widget-dnd { margin: 4px 8px 8px 8px; color: @subtext0; font-weight: 700; }
+.widget-dnd > switch { background: @surface1; border-radius: 99px; }
+.widget-dnd > switch:checked { background: linear-gradient(90deg, @mauve, @pink); }
+.widget-dnd > switch slider { background: @text; border-radius: 99px; }
+
+.notification-row { outline: none; }
+.notification-row .notification-background .notification,
+.floating-notifications .notification {
+  background: alpha(@surface0, 0.92);
+  border: 1px solid alpha(@surface2, 0.6);
+  border-radius: 16px;
+  color: @text;
+  padding: 8px;
+}
+.floating-notifications .notification { background: alpha(@base, 0.92); border-color: alpha(@mauve, 0.5); }
+.notification.critical { border-color: @red; }
+.notification-content .summary { color: @text; font-weight: 800; }
+.notification-content .body    { color: @subtext0; }
+.notification-content .time    { color: @overlay0; }
+
+.close-button { background: @surface1; color: @text; border-radius: 99px; min-width: 22px; min-height: 22px; }
+.close-button:hover { background: @red; color: @crust; }
+
+/* Barra de progresso do OSD (volume/brilho) */
+.notification progressbar trough   { background: @surface1; border-radius: 99px; min-height: 8px; }
+.notification progressbar progress { background: linear-gradient(90deg, @mauve, @pink); border-radius: 99px; min-height: 8px; }

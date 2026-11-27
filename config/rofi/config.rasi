@@ -1,0 +1,13 @@
+/* rofi — Catppuccin Mocha */
+configuration {
+  modi: "drun,run,window";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  display-drun: "  Apps";
+  display-run: "  Comando";
+  display-window: "  Janelas";
+  drun-display-format: "{name}";
+  font: "JetBrainsMono Nerd Font 12";
+}
+
+@theme "catppuccin-mocha"

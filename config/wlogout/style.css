@@ -1,0 +1,28 @@
+/* wlogout — Catppuccin Mocha */
+* { background-image: none; box-shadow: none; font-family: "JetBrainsMono Nerd Font", sans-serif; }
+
+window { background-color: rgba(17, 17, 27, 0.75); }
+
+button {
+  color: #cdd6f4;
+  background-color: #1e1e2e;
+  border: 2px solid #313244;
+  border-radius: 18px;
+  margin: 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22%;
+  font-size: 15px;
+}
+button:focus, button:active, button:hover {
+  background-color: #313244;
+  border-color: #cba6f7;
+  color: #cba6f7;
+  outline-style: none;
+}
+
+#lock     { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout   { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#suspend  { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#reboot   { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
+#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
