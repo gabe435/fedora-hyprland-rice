@@ -133,5 +133,10 @@ screenshots/
 
 Wallpapers não estão incluídos (pertencem aos seus autores).
 
+## 🔗 Projetos relacionados
+
+- [hyprland-rice](https://github.com/gabe435/hyprland-rice): a config atual do Hyprland, com desbloqueio facial no hyprlock.
+- [assistente-chibi](https://github.com/gabe435/assistente-chibi): assistente de voz com mascote que roda neste rice (Super + A).
+
 ## 📄 Licença
 [MIT](LICENSE)
